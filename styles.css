@@ -32,11 +32,29 @@ html {
 }
 
 body {
-  background-color: var(--ivory);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(212, 175, 55, 0.14), transparent 18rem),
+    radial-gradient(circle at 82% 58%, rgba(212, 175, 55, 0.10), transparent 20rem),
+    linear-gradient(145deg, #3f0710 0%, #6b0f1a 42%, #8b1422 70%, #3f0710 100%);
+  background-attachment: fixed;
   color: var(--charcoal);
   font-family: var(--font-body);
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(243, 229, 171, 0.12) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 65%, rgba(243, 229, 171, 0.10) 0 1px, transparent 2px);
+  background-size: 56px 56px, 72px 72px;
+  animation: cardGlowDrift 14s linear infinite;
 }
 
 /* ================================
@@ -135,12 +153,25 @@ body {
    Main Container & Gallery
    ================================ */
 .container {
+  position: relative;
   max-width: 1000px;
   margin: 0 auto;
   padding: 5rem 1.5rem 4rem;
+  isolation: isolate;
+}
+
+#memory-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gallery {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2.5rem;
@@ -227,6 +258,8 @@ body {
    Closing Blessing
    ================================ */
 .closing-card {
+  position: relative;
+  z-index: 1;
   margin-top: 5rem;
   padding: 3.5rem 2rem;
   text-align: center;
@@ -272,6 +305,15 @@ body {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@keyframes cardGlowDrift {
+  from {
+    transform: translateY(-72px);
+  }
+  to {
+    transform: translateY(72px);
+  }
 }
 
 /* ================================

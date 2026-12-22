@@ -2,11 +2,13 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ========================================
      1. Subtle Falling Golden Snow / Sparkles
      ======================================== */
-  const canvas = document.getElementById("snow-canvas");
-  if (canvas) {
+  const snowCanvases = document.querySelectorAll("#snow-canvas, #memory-snow-canvas");
+
+  snowCanvases.forEach((canvas) => {
     const ctx = canvas.getContext("2d");
     let particles = [];
-    const particleCount = 48;
+    const isMemoryCanvas = canvas.id === "memory-snow-canvas";
+    const particleCount = isMemoryCanvas ? 68 : 48;
 
     const resizeCanvas = () => {
       canvas.width = canvas.offsetWidth;
@@ -16,10 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const createParticle = () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      radius: Math.random() * 2.2 + 0.8,
-      speedY: Math.random() * 0.45 + 0.18,
+      radius: (isMemoryCanvas ? Math.random() * 2.0 : Math.random() * 2.2) + 0.7,
+      speedY: Math.random() * (isMemoryCanvas ? 0.7 : 0.45) + 0.18,
       speedX: (Math.random() - 0.5) * 0.25,
-      opacity: Math.random() * 0.65 + 0.2,
+      opacity: Math.random() * 0.55 + 0.25,
     });
 
     const initParticles = () => {
@@ -45,6 +47,13 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(243, 229, 171, ${p.opacity})`;
         ctx.fill();
+
+        if (isMemoryCanvas && p.radius > 1.8) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity * 0.12})`;
+          ctx.fill();
+        }
       });
 
       requestAnimationFrame(animate);
@@ -53,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", resizeCanvas);
     initParticles();
     animate();
-  }
+  });
 
   /* ========================================
      2. Smooth Scroll Reveal (IntersectionObserver)
